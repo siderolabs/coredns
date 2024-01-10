@@ -206,6 +206,13 @@ func (p *Proxy) SetLocalAddress(addr net.IP) {
 	}
 }
 
+// Close removes the finalizer and stops the health checking goroutine and the transport.
+func (p *Proxy) Close() {
+	runtime.SetFinalizer(p, nil)
+	p.probe.Stop()
+	p.transport.Stop()
+}
+
 const (
 	maxTimeout = 2 * time.Second
 )
