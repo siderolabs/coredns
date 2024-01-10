@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/coredns/coredns/plugin/dnstap/msg"
+	clog "github.com/coredns/coredns/plugin/pkg/log"
 	"github.com/coredns/coredns/request"
 
 	tap "github.com/dnstap/golang-dnstap"
@@ -49,3 +50,5 @@ func (w *ResponseWriter) tapResponse(resp *dns.Msg) {
 	state := request.Request{W: w.ResponseWriter, Req: w.query}
 	w.TapMessageWithMetadata(w.ctx, r, state)
 }
+
+var log = clog.NewWithPlugin("dnstap")
